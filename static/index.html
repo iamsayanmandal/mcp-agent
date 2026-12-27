@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Twiggy Genie • AI Food Ordering</title>
+  <link rel="stylesheet" href="/static/styles.css?v=4" />
+</head>
+<body>
+  <div id="toast-banner" class="toast-banner hidden"></div>
+  <!-- Screen A: Welcome & Login -->
+  <section id="screen-login" class="screen active">
+    <div class="auth-card">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <h1>Twiggy Genie</h1>
+      </div>
+      <p class="subtitle">Order food in English or Hinglish over MCP.</p>
+
+      <div id="firebase-auth-box" class="hidden">
+        <div class="tabs">
+          <button id="tab-signin" class="tab active" type="button">Sign in</button>
+          <button id="tab-signup" class="tab" type="button">Sign up</button>
+        </div>
+        <form id="auth-form">
+          <label>Email
+            <input id="auth-email" type="email" required placeholder="student@example.com" />
+          </label>
+          <label>Password
+            <div class="pwd-row">
+              <input id="auth-password" type="password" required minlength="6" placeholder="••••••••" />
+              <button id="toggle-pwd" type="button" class="btn-ghost">Show</button>
+            </div>
+          </label>
+          <p id="auth-error" class="error-msg hidden"></p>
+          <button id="auth-submit" type="submit" class="btn-primary full">Sign in</button>
+        </form>
+      </div>
+
+      <div id="demo-auth-box">
+        <form id="demo-form">
+          <label>Email (Demo / Local Session)
+            <input id="demo-email" type="email" required value="student@twiggy.local" />
+          </label>
+          <label>City
+            <select id="demo-city">
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </label>
+          <button type="submit" class="btn-primary full">Continue to Twiggy Genie</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Screen B: Delivery Profile -->
+  <section id="screen-profile" class="screen">
+    <div class="profile-card">
+      <div id="signup-success-box" class="success-banner hidden">
+        Account created successfully! Please complete your delivery profile below.
+      </div>
+      <div class="row-between">
+        <div>
+          <h2 style="margin:0;">Delivery Profile</h2>
+          <small id="prof-email" class="muted"></small>
+        </div>
+        <div class="row-gap">
+          <button id="btn-back-dash" class="btn-ghost" type="button">Back to Chat</button>
+          <button id="btn-prof-logout" class="btn-ghost" type="button">Logout</button>
+        </div>
+      </div>
+      <p class="muted">Changes to city, diet, allergens, or budget invalidate any pending checkout preview.</p>
+      <form id="profile-form">
+        <div class="grid-2">
+          <label>City
+            <select id="prof-city">
+              <option value="Bengaluru">Bengaluru</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Delhi">Delhi</option>
+              <option value="Hyderabad">Hyderabad</option>
+              <option value="Chennai">Chennai</option>
+              <option value="Pune">Pune</option>
+            </select>
+          </label>
+          <label>Default Budget (₹)
+            <input id="prof-budget" type="number" min="50" step="10" value="600" required />
+          </label>
+        </div>
+
+        <label>Delivery Address
+          <div class="pwd-row">
+            <input id="prof-address" type="text" required placeholder="12 MG Road, Indiranagar" />
+            <button id="btn-locate" type="button" class="btn-ghost">Use GPS</button>
+          </div>
+          <small id="prof-coords" class="muted"></small>
+        </label>
+
+        <fieldset class="fieldset">
+          <legend>Dietary Preference</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="diet" value="veg" checked /> Veg</label>
+            <label><input type="radio" name="diet" value="jain" /> Jain</label>
+            <label><input type="radio" name="diet" value="eggetarian" /> Eggetarian</label>
+            <label><input type="radio" name="diet" value="nonveg" /> Non-Veg</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="fieldset">
+          <legend>Allergens to Block</legend>
+          <div class="check-row">
+            <label><input type="checkbox" name="allergen" value="peanut" /> Peanut</label>
+            <label><input type="checkbox" name="allergen" value="tree_nut" /> Tree Nut</label>
+            <label><input type="checkbox" name="allergen" value="dairy" /> Dairy</label>
+            <label><input type="checkbox" name="allergen" value="gluten" /> Gluten</label>
+            <label><input type="checkbox" name="allergen" value="shellfish" /> Shellfish</label>
+            <label><input type="checkbox" name="allergen" value="soy" /> Soy</label>
+            <label><input type="checkbox" name="allergen" value="egg" /> Egg</label>
+          </div>
+        </fieldset>
+
+        <p id="prof-msg" class="success-msg hidden"></p>
+        <button type="submit" class="btn-primary full">Save Profile &amp; Continue</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Screen C: Ordering Dashboard -->
+  <section id="screen-dashboard" class="screen">
+    <header class="topbar">
+      <div class="brand-sm">
+        <span class="brand-dot"></span>
+        <strong>Twiggy Genie</strong>
+      </div>
+      <div id="profile-pill" class="pill"></div>
+      <div class="top-actions">
+        <button id="btn-new-chat" class="btn-ghost" type="button" title="Start a fresh chat">New Chat</button>
+        <button id="btn-browse-rest" class="btn-ghost" type="button">Restaurants</button>
+        <button id="btn-voice-toggle" class="btn-ghost" type="button" title="Toggle spoken replies">🔊 Voice: Off</button>
+        <button id="btn-orders" class="btn-ghost" type="button">Orders</button>
+        <button id="btn-profile" class="btn-ghost" type="button">Profile</button>
+        <button id="btn-logout" class="btn-ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dash-layout">
+      <!-- Chat Column -->
+      <section class="chat-panel">
+        <div class="chips" id="quick-chips">
+          <button type="button" class="chip" data-text="Order something spicy under ₹300 that arrives in 30 minutes">Under ₹300 · Spicy</button>
+          <button type="button" class="chip" data-text="What's good for this time of day?">Time-of-day pick</button>
+          <button type="button" class="chip" data-text="Mera usual kya hai?">My usual</button>
+          <button type="button" class="chip" data-text="Sweet Corner 85 se ek spicy veg Mysore masala dosa chahiye, ₹300 ke andar">Hinglish demo</button>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div class="msg bot">
+            <div class="bubble">Hi! Tell me what you'd like to eat in English or Hinglish. I'll respect your diet, allergens, and budget, and always ask before placing an order.</div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <button id="btn-mic" type="button" class="btn-ghost" title="Voice input">🎤</button>
+          <input id="chat-input" type="text" placeholder="Type in English or Hinglish..." autocomplete="off" />
+          <button id="btn-send" type="submit" class="btn-primary">Send</button>
+        </form>
+      </section>
+
+      <!-- Cart & Order Column -->
+      <aside class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+          <h3>Your Cart</h3>
+          <div class="row-gap">
+            <span id="cart-eta" class="muted"></span>
+            <button id="btn-clear-cart" class="btn-ghost btn-xs hidden" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="cart-restaurant" class="cart-rest muted">Cart is empty</div>
+        <div id="cart-items" class="cart-items"></div>
+        <div id="cart-blockers" class="error-msg hidden"></div>
+
+        <div class="cart-footer">
+          <div class="row-between">
+            <span>Total</span>
+            <strong id="cart-total">₹0</strong>
+          </div>
+          <div id="cart-actions" class="cart-actions">
+            <button id="btn-review-order" class="btn-primary full" type="button" disabled>Review Order</button>
+          </div>
+          <div id="preview-actions" class="cart-actions hidden">
+            <p id="preview-note" class="muted"></p>
+            <div class="row-gap">
+              <button id="btn-confirm-order" class="btn-primary full" type="button">Confirm Order</button>
+              <button id="btn-cancel-preview" class="btn-ghost" type="button">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Order Tracking Card (G3) -->
+        <div id="live-order-card" class="live-order hidden">
+          <div class="row-between">
+            <strong id="live-order-id"></strong>
+            <span id="live-order-status" class="status-badge"></span>
+          </div>
+          <div id="live-order-steps" class="stage-bar"></div>
+          <p id="live-order-meta" class="muted"></p>
+          <button id="btn-cancel-order" class="btn-danger-outline hidden" type="button">Cancel Order</button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Restaurants Browser Modal -->
+    <div id="rest-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="row-between">
+          <h3 id="rest-modal-title">Open Restaurants</h3>
+          <button id="btn-close-rest" class="btn-ghost" type="button">Close</button>
+        </div>
+        <div id="rest-list" class="orders-list"></div>
+      </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div id="orders-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="row-between">
+          <h3>Order History</h3>
+          <button id="btn-close-orders" class="btn-ghost" type="button">Close</button>
+        </div>
+        <div id="orders-list" class="orders-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="/static/app.js?v=4"></script>
+</body>
+</html>
