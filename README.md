@@ -2,6 +2,10 @@
 
 Order food from any AI assistant over **MCP (Streamable HTTP)** or via **Twiggy Genie**'s own streaming web chat.
 
+- **Live App:** https://mcp-agent-kyfu.onrender.com/
+- **Live MCP Endpoint (Streamable HTTP):** https://mcp-agent-kyfu.onrender.com/mcp
+- **Health Check:** https://mcp-agent-kyfu.onrender.com/health
+
 ## Features
 - **Auth & Profiles (M1):** Firebase Auth (Email/Password) + local demo fallback + `POST /api/eval/token` for automated evaluation. Supports `veg`, `jain`, `eggetarian`, and `nonveg`, allergen blocking, delivery address/GPS, and default budget.
 - **Commerce API (M2):** In-memory catalogue of 120 restaurants (`R001`–`R120`) and 3,000 dishes (`D0001`–`D3000`) across 6 cities, combined filters, Haversine ETA (`prep_minutes + travel` at 25 km/h), closed-restaurant blocking, and timestamp-driven order lifecycle (`PLACED → ACCEPTED → PREPARING → OUT_FOR_DELIVERY → DELIVERED`).
