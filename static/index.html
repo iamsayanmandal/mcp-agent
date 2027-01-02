@@ -4,18 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Twiggy Genie • AI Food Ordering</title>
-  <link rel="stylesheet" href="/static/styles.css?v=4" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
 </head>
 <body>
   <div id="toast-banner" class="toast-banner hidden"></div>
   <!-- Screen A: Welcome & Login -->
   <section id="screen-login" class="screen active">
-    <div class="auth-card">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <h1>Twiggy Genie</h1>
+    <div class="landing-grid">
+      <div class="hero-panel">
+        <div class="hero-badge">MCP Streamable HTTP · 6 Cities · 3,000 Dishes</div>
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <h1>Twiggy Genie</h1>
+        </div>
+        <p class="hero-lead">
+          Order food in ordinary English or Hinglish from chat or any MCP-capable AI assistant — with every diet, allergen, and budget rule enforced on the server.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <strong>Smart English &amp; Hinglish Chat</strong>
+            <span>Multi-turn edits like <em>“make it two”</em> or <em>“swap for less spicy”</em>, plus one-question clarification when ambiguous.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Server-Side Safety Guardrails</strong>
+            <span>Enforces Veg, Jain, Eggetarian, Non-Veg, allergen exclusions, closed restaurants, city match, and 2-step approval above ₹2,000.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Visible Tool Trace &amp; Live Cart</strong>
+            <span>Watch real MCP tool calls, edit quantities live, and confirm with a single-use server <code>confirmation_id</code>.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Live 5-Stage Tracking &amp; Voice</strong>
+            <span>Real-time SSE order updates (Placed → Delivered), past-order memory (<em>“my usual”</em>), and mic/voice replies.</span>
+          </div>
+          <div class="feature-item">
+            <strong>Remote MCP Endpoint (<code>/mcp</code>)</strong>
+            <span>8 typed tools ready for Claude Desktop, Cursor, or MCP Inspector using per-user bearer auth.</span>
+          </div>
+        </div>
+
+        <div class="sample-prompts">
+          <span class="muted">Try asking after login:</span>
+          <div class="chips-readonly">
+            <span class="chip-tag">“Order something spicy under ₹300 in 30 mins”</span>
+            <span class="chip-tag">“Mera usual kya hai?”</span>
+            <span class="chip-tag">“Swap for something milder”</span>
+          </div>
+        </div>
       </div>
-      <p class="subtitle">Order food in English or Hinglish over MCP.</p>
+
+      <div class="auth-card">
+        <h2 class="auth-title">Get started</h2>
+        <p class="subtitle">Sign in or create an account to set your delivery profile.</p>
 
       <div id="firebase-auth-box" class="hidden">
         <div class="tabs">
@@ -55,6 +96,7 @@
           <button type="submit" class="btn-primary full">Continue to Twiggy Genie</button>
         </form>
       </div>
+    </div>
     </div>
   </section>
 
@@ -234,8 +276,9 @@
         <div id="orders-list" class="orders-list"></div>
       </div>
     </div>
+    </div>
   </section>
 
-  <script type="module" src="/static/app.js?v=4"></script>
+  <script type="module" src="/static/app.js?v=5"></script>
 </body>
 </html>
